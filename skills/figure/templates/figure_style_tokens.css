@@ -1,0 +1,387 @@
+/* ============================================================================
+ * Publication-Grade Scientific Figure Design Tokens (/paper Module 4, v1.2.1)
+ * ============================================================================
+ * Calibrated for exact journal column widths (89 / 120 / 152 / 183 mm).
+ *
+ * Editorial Grammar (calibrated to Nature/Science/RSE & ChefNMR pb_07):
+ *   1. Information-grouping boxes & subtle multi-hue paper washes are WELCOME
+ *      when they clarify hierarchy.
+ *   2. NEVER use the "Web Alert-Card Triple" (colored fill + thick colored
+ *      border + matching colored title text) on major structural modules.
+ *   3. Keep ~90% of structural borders in ONE uniform thin neutral grey
+ *      hairline (--stroke-hair solid --rule-strong) and keep box titles pure
+ *      charcoal ink (--ink). Reserve colored borders strictly for small
+ *      semantic tokens/anchors (.token-*) or critical barriers.
+ * ========================================================================== */
+
+:root,
+[data-venue="nature_nmi"] {
+  --paper: #FFFFFF;
+  --ink: #1A202C;
+  --ink-secondary: #3B4758;
+  --ink-muted: #5F6C7B;
+  --rule: #CBD5E1;
+  --rule-strong: #6B7280;
+
+  /* Editorial NPG-inspired mineral accents */
+  --accent-1: #1D5B79;        /* Protagonist: deep cerulean */
+  --accent-2: #2A7B6F;        /* Secondary stream: mineral teal */
+  --accent-3: #6C5278;        /* Tertiary branch: muted plum */
+  --accent-alert: #B84A27;    /* Error / block / highlight: terracotta */
+  --accent-warm: #B57626;     /* Warm ochre anchor */
+
+  /* Feather-light paper washes (L >= 95%, calm under neutral grey hairlines) */
+  --tint-neutral: #F5F6F8;
+  --tint-cream: #FCF9F2;
+  --tint-1: #F2F7FA;
+  --tint-2: #F2F8F5;
+  --tint-3: #F7F4F9;
+  --tint-alert: #FDF3F0;
+  --tint-warm: #FDF9E7;
+
+  --radius-node: 3.5px;
+  --radius-zone: 5px;
+  --stroke-hair: 0.65pt;
+  --stroke-norm: 0.85pt;
+  --stroke-bold: 1.3pt;
+
+  --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+  --font-math: "STIXGeneral", "Times New Roman", Georgia, serif;
+  --font-mono: "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-panel: 9.5pt;
+  --fs-title: 8.4pt;
+  --fs-body: 7.4pt;
+  --fs-small: 6.7pt;
+  --fs-micro: 6.2pt;
+}
+
+/* Science / Science Advances / Nature Physics — Swiss Minimal Editorial */
+[data-venue="science_adv"] {
+  --paper: #FFFFFF;
+  --ink: #18181B;
+  --ink-secondary: #3F3F46;
+  --ink-muted: #63636B;
+  --rule: #D4D4D8;
+  --rule-strong: #6B7280;
+
+  --accent-1: #1E4E79;
+  --accent-2: #4A6B6E;
+  --accent-3: #6E5A73;
+  --accent-alert: #B94A2C;
+  --accent-warm: #9E6B24;
+
+  --tint-neutral: #F5F5F4;
+  --tint-cream: #FAF8F3;
+  --tint-1: #F2F6FA;
+  --tint-2: #F3F7F7;
+  --tint-3: #F7F5F8;
+  --tint-alert: #FCF3F0;
+  --tint-warm: #FAF7EC;
+
+  --radius-node: 2px;
+  --radius-zone: 4px;
+  --stroke-hair: 0.6pt;
+  --stroke-norm: 0.8pt;
+  --stroke-bold: 1.25pt;
+}
+
+/* IEEE TGRS / Remote Sensing of Environment (RSE) — Okabe-Ito Calibrated Technical */
+[data-venue="ieee_rse"] {
+  --paper: #FFFFFF;
+  --ink: #1B2430;
+  --ink-secondary: #3A4654;
+  --ink-muted: #5A6776;
+  --rule: #CBD4DF;
+  --rule-strong: #647080;
+
+  --accent-1: #00669E;
+  --accent-2: #008260;
+  --accent-3: #8F557C;
+  --accent-alert: #C44E00;
+  --accent-warm: #B8860B;
+
+  --tint-neutral: #F5F7FA;
+  --tint-cream: #FCF9F2;
+  --tint-1: #F1F7FB;
+  --tint-2: #F0F8F5;
+  --tint-3: #F8F3F6;
+  --tint-alert: #FDF4EE;
+  --tint-warm: #FDF9EB;
+
+  --radius-node: 3px;
+  --radius-zone: 4.5px;
+  --stroke-hair: 0.65pt;
+  --stroke-norm: 0.85pt;
+  --stroke-bold: 1.3pt;
+}
+
+/* NeurIPS / ICLR / ICML / CVPR — Soft Scientific Pastels (ChefNMR pb_07 calibrated) */
+[data-venue="neurips_ml"] {
+  --paper: #FFFFFF;
+  --ink: #1E2430;
+  --ink-secondary: #3D4859;
+  --ink-muted: #5E6A7D;
+  --rule: #CFD6E0;
+  --rule-strong: #737D8C;
+
+  --accent-1: #36669C;
+  --accent-2: #3A7D74;
+  --accent-3: #7A5C94;
+  --accent-alert: #C45335;
+  --accent-warm: #C48228;
+
+  --tint-neutral: #F4F5F7;
+  --tint-cream: #FCF8F0;
+  --tint-1: #F1F6FC;
+  --tint-2: #F0F7F5;
+  --tint-3: #F6F2FA;
+  --tint-alert: #FDF3F0;
+  --tint-warm: #FDF9E6;
+
+  --radius-node: 5px;
+  --radius-zone: 7px;
+  --stroke-hair: 0.65pt;
+  --stroke-norm: 0.85pt;
+  --stroke-bold: 1.3pt;
+}
+
+/* ======================== Base Canvas & Reset ======================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.32;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.fig-canvas {
+  background: var(--paper);
+  padding: 2mm 2.5mm;
+}
+
+/* ======================== Panel Headers (P31: Noun Phrases) ======================== */
+.panel-header {
+  display: flex;
+  align-items: baseline;
+  gap: 5pt;
+  margin-bottom: 5pt;
+}
+
+.panel-tag {
+  font-family: var(--font-sans);
+  font-size: var(--fs-panel);
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.panel-title {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.panel-meta {
+  font-size: var(--fs-small);
+  font-weight: 400;
+  color: var(--ink-muted);
+  margin-left: auto;
+}
+
+/* ======================== Layout Primitives ======================== */
+.hairline {
+  border: none;
+  border-top: var(--stroke-hair) solid var(--rule);
+  margin: 6pt 0 7pt 0;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8pt;
+  align-items: start;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 7pt;
+  align-items: start;
+}
+
+.fig-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* ======================== Monochrome-Scaffold Zones & Nodes ========================
+ * Structural containers use ONE uniform thin neutral grey border and charcoal text,
+ * even when carrying a whisper-light paper wash (--tint-*). This prevents web-UI
+ * alert-card clutter while preserving crystal-clear functional grouping.
+ */
+.zone {
+  background: var(--tint-cream);
+  border: var(--stroke-hair) solid var(--rule-strong);
+  border-radius: var(--radius-zone);
+  padding: 5pt 6pt;
+  color: var(--ink);
+}
+
+.zone-neutral {
+  background: var(--tint-neutral);
+  border: var(--stroke-hair) solid var(--rule);
+  border-radius: var(--radius-zone);
+  padding: 5pt 6pt;
+  color: var(--ink);
+}
+
+.zone-dashed {
+  background: transparent;
+  border: var(--stroke-norm) dashed var(--rule-strong);
+  border-radius: var(--radius-zone);
+  padding: 5pt 6pt;
+  color: var(--ink);
+}
+
+.node {
+  background: var(--paper);
+  border: var(--stroke-hair) solid var(--rule-strong);
+  border-radius: var(--radius-node);
+  padding: 4pt 6pt;
+  color: var(--ink);
+}
+
+.node-neutral {
+  background: var(--tint-neutral);
+  border: var(--stroke-hair) solid var(--rule-strong);
+  border-radius: var(--radius-node);
+  padding: 4pt 6pt;
+  color: var(--ink);
+}
+
+.node-cream,
+.node-warm {
+  background: var(--tint-warm);
+  border: var(--stroke-hair) solid var(--rule-strong);
+  border-radius: var(--radius-node);
+  padding: 4pt 6pt;
+  color: var(--ink);
+}
+
+/* Subtle role-washed structural blocks: still neutral grey hairline + charcoal ink! */
+.node-accent-1 {
+  background: var(--tint-1);
+  border: var(--stroke-hair) solid var(--rule-strong);
+  border-radius: var(--radius-node);
+  padding: 4pt 6pt;
+  color: var(--ink);
+}
+
+.node-accent-2 {
+  background: var(--tint-2);
+  border: var(--stroke-hair) solid var(--rule-strong);
+  border-radius: var(--radius-node);
+  padding: 4pt 6pt;
+  color: var(--ink);
+}
+
+.node-alert {
+  background: var(--tint-alert);
+  border: var(--stroke-hair) solid var(--accent-alert);
+  border-radius: var(--radius-node);
+  padding: 4pt 6pt;
+  color: var(--ink);
+}
+
+/* Compact semantic tokens / anchors (pb_07 style: crisp colored outline, black text) */
+.token-1 {
+  display: inline-block;
+  background: var(--tint-1);
+  border: var(--stroke-norm) solid var(--accent-1);
+  border-radius: 2.5px;
+  padding: 1.5pt 4.5pt;
+  color: var(--ink);
+}
+
+.token-2 {
+  display: inline-block;
+  background: var(--tint-2);
+  border: var(--stroke-norm) solid var(--accent-2);
+  border-radius: 2.5px;
+  padding: 1.5pt 4.5pt;
+  color: var(--ink);
+}
+
+.token-warm {
+  display: inline-block;
+  background: var(--tint-cream);
+  border: var(--stroke-norm) solid var(--accent-warm);
+  border-radius: 2.5px;
+  padding: 1.5pt 4.5pt;
+  color: var(--ink);
+}
+
+.token-alert {
+  display: inline-block;
+  background: var(--tint-alert);
+  border: var(--stroke-norm) solid var(--accent-alert);
+  border-radius: 2.5px;
+  padding: 1.5pt 4.5pt;
+  color: var(--ink);
+}
+
+.eq-box {
+  background: var(--tint-neutral);
+  border: var(--stroke-hair) solid var(--rule);
+  border-radius: var(--radius-node);
+  padding: 4.5pt 7pt;
+  font-size: var(--fs-small);
+  color: var(--ink);
+}
+
+/* ======================== Typography & KaTeX Harmony ======================== */
+.math-serif {
+  font-family: var(--font-math);
+  font-style: italic;
+}
+
+.label-muted {
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+}
+
+/* Use colored text sparingly for inline curve/entity legends (P15), NOT card titles */
+.label-accent-1 { color: var(--accent-1); font-weight: 600; }
+.label-accent-2 { color: var(--accent-2); font-weight: 600; }
+.label-accent-3 { color: var(--accent-3); font-weight: 600; }
+.label-alert    { color: var(--accent-alert); font-weight: 600; }
+
+.katex {
+  font-size: 1.02em !important;
+  color: inherit;
+}
+
+.katex-display {
+  margin: 2pt 0 !important;
+}
+
+svg text {
+  font-family: var(--font-sans);
+  fill: var(--ink);
+}
+
+svg .svg-title { font-weight: 700; fill: var(--ink); }
+svg .svg-muted { fill: var(--ink-muted); }
+svg .svg-math  { font-family: var(--font-math); font-style: italic; }

@@ -1,0 +1,24 @@
+# macOS / OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Temporary render / test outputs
+tests/out/
+tmp/
+*.bak
+*.tmp
+
+# Third-party reference exemplar binaries & local auto-extracted caches (kept local, never bloat Git)
+skills/figure/references/venue_examples/**/*.png
+skills/figure/references/venue_examples/**/*.jpg
+skills/figure/references/venue_examples/**/*.jpeg
+skills/figure/references/venue_examples/**/*.webp
+skills/figure/references/venue_examples/extracted/
+skills/figure/references/venue_examples/*/*_index.json

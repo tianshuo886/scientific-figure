@@ -1,0 +1,11 @@
+{
+  "name": "scientific-figure",
+  "displayName": "Scientific Figure Craft",
+  "version": "1.0.0",
+  "description": "Publication-grade scientific & technical figure design, architecture/workflow diagrams, unified Matplotlib data plotting, Hybrid A+B+C compositing with offline KaTeX, archetype visual Retriever, and deterministic DOM/PDF visual QA.",
+  "suggestedPrompts": [
+    "/figure 基于当前代码或方法设计一张出版级架构图（HTML/SVG + 离线 KaTeX + 确定性 QA）",
+    "/figure 快速画一张干净的系统架构/工作流程图（Fast 模式，自动检查文字重叠与字号）",
+    "/figure 审计 figures/ 目录下所有 PDF/PNG 图件的尺寸、分辨率、字体嵌入与公式渲染"
+  ]
+}
