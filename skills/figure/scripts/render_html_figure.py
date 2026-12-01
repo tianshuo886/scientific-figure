@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Engine C deterministic publication renderer & geometry QA gate for /paper Module 4.
+"""Engine C deterministic publication renderer & geometry QA gate for /figure (scientific-figure).
 
 Renders a standalone HTML+CSS/SVG scientific figure via local headless Google Chrome into:
   1) Tightly cropped vector PDF (<out_stem>.pdf) calibrated to exact journal print width

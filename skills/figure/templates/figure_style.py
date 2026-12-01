@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publication-Grade Matplotlib Style Template (/paper Module 4, Engine A).
+"""Publication-Grade Matplotlib Style Template (/figure, Engine A).
 
 Copy into your paper project as `scripts/figure_style.py` (or import directly) to enforce:
   - Unified muted, colorblind-safe venue palettes (nature_nmi, science_adv, ieee_rse, neurips_ml, okabe_ito)

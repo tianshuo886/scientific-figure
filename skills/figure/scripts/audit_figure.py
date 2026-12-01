@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-engine publication figure QA auditor (/paper Module 4: Engine A / B / C / Hybrid).
+"""Cross-engine publication figure QA auditor (/figure: Engine A / B / C / Hybrid).
 
 Audits one or more rendered figures (.pdf and/or .png/.jpg) for deterministic submission defects:
   1. Physical size (mm) against journal width presets & max page depth (247 mm)
