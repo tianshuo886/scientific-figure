@@ -16,7 +16,7 @@ description: >-
 
 Use this playbook to design or audit publication-grade conceptual/architecture diagrams, technical workflows, quantitative data figures, and multi-panel hybrid plates.
 
-*(Replace `<skill_dir>` with `/Users/shentianshuo/.gemini/config/plugins/scientific-figure/skills/figure`.)*
+*(Where `<skill_dir>` is the directory containing this `SKILL.md`.)*
 
 ---
 
