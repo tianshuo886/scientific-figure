@@ -49,8 +49,8 @@ def build_engine_a_svg() -> Path:
 
     ax.set_xlim(0.5, 8.1)
     ax.set_ylim(0.10, 0.45)
-    ax.set_xlabel("Structure index (LAI)")
-    ax.set_ylabel("Cross-site NRMSE")
+    ax.set_xlabel(r"Control parameter ($\alpha$)")
+    ax.set_ylabel("Generalization NRMSE")
     paths = save_publication_figure(fig, str(OUT_DIR / "test02_engineA_curve"), transparent_svg=True)
     plt.close(fig)
     return paths["svg"]

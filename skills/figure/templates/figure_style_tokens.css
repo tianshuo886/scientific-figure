@@ -1,17 +1,13 @@
 /* ============================================================================
  * Publication-Grade Scientific Figure Design Tokens (/figure, v1.0.0)
  * ============================================================================
- * Calibrated for exact journal column widths (89 / 120 / 152 / 183 mm).
+ * Optional Starter Themes (calibrated for exact journal widths: 89 / 120 / 152 / 183 mm).
+ * Override any variable per figure to match your retrieved exemplars and venue style.
  *
- * Editorial Grammar (calibrated to Nature/Science/RSE & ChefNMR pb_07):
- *   1. Information-grouping boxes & subtle multi-hue paper washes are WELCOME
- *      when they clarify hierarchy.
- *   2. NEVER use the "Web Alert-Card Triple" (colored fill + thick colored
- *      border + matching colored title text) on major structural modules.
- *   3. Keep ~90% of structural borders in ONE uniform thin neutral grey
- *      hairline (--stroke-hair solid --rule-strong) and keep box titles pure
- *      charcoal ink (--ink). Reserve colored borders strictly for small
- *      semantic tokens/anchors (.token-*) or critical barriers.
+ * General Guidelines:
+ *   1. Grouping containers and subtle paper washes are welcome when they clarify hierarchy.
+ *   2. Avoid high-saturation "Web Alert-Card Triples" (loud colored fill + loud colored
+ *      border + matching colored title text) repeated across structural modules.
  * ========================================================================== */
 
 :root,
@@ -41,9 +37,9 @@
 
   --radius-node: 3.5px;
   --radius-zone: 5px;
-  --stroke-hair: 0.65pt;
-  --stroke-norm: 0.85pt;
-  --stroke-bold: 1.3pt;
+  --stroke-hair: 0.85pt;
+  --stroke-norm: 1.0pt;
+  --stroke-bold: 1.4pt;
 
   --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
   --font-math: "STIXGeneral", "Times New Roman", Georgia, serif;
@@ -81,9 +77,9 @@
 
   --radius-node: 2px;
   --radius-zone: 4px;
-  --stroke-hair: 0.6pt;
-  --stroke-norm: 0.8pt;
-  --stroke-bold: 1.25pt;
+  --stroke-hair: 0.8pt;
+  --stroke-norm: 1.0pt;
+  --stroke-bold: 1.35pt;
 }
 
 /* IEEE TGRS / Remote Sensing of Environment (RSE) — Okabe-Ito Calibrated Technical */
@@ -111,12 +107,12 @@
 
   --radius-node: 3px;
   --radius-zone: 4.5px;
-  --stroke-hair: 0.65pt;
-  --stroke-norm: 0.85pt;
-  --stroke-bold: 1.3pt;
+  --stroke-hair: 0.85pt;
+  --stroke-norm: 1.0pt;
+  --stroke-bold: 1.4pt;
 }
 
-/* NeurIPS / ICLR / ICML / CVPR — Soft Scientific Pastels (ChefNMR pb_07 calibrated) */
+/* NeurIPS / ICLR / ICML / CVPR — Soft Scientific Pastels */
 [data-venue="neurips_ml"] {
   --paper: #FFFFFF;
   --ink: #1E2430;
@@ -141,9 +137,9 @@
 
   --radius-node: 5px;
   --radius-zone: 7px;
-  --stroke-hair: 0.65pt;
-  --stroke-norm: 0.85pt;
-  --stroke-bold: 1.3pt;
+  --stroke-hair: 0.85pt;
+  --stroke-norm: 1.0pt;
+  --stroke-bold: 1.4pt;
 }
 
 /* ======================== Base Canvas & Reset ======================== */
@@ -226,11 +222,7 @@ html, body {
   overflow: visible;
 }
 
-/* ======================== Monochrome-Scaffold Zones & Nodes ========================
- * Structural containers use ONE uniform thin neutral grey border and charcoal text,
- * even when carrying a whisper-light paper wash (--tint-*). This prevents web-UI
- * alert-card clutter while preserving crystal-clear functional grouping.
- */
+/* ======================== Structural Zones & Nodes ======================== */
 .zone {
   background: var(--tint-cream);
   border: var(--stroke-hair) solid var(--rule-strong);
@@ -280,7 +272,7 @@ html, body {
   color: var(--ink);
 }
 
-/* Subtle role-washed structural blocks: still neutral grey hairline + charcoal ink! */
+/* Role-tinted structural blocks */
 .node-accent-1 {
   background: var(--tint-1);
   border: var(--stroke-hair) solid var(--rule-strong);
@@ -305,7 +297,7 @@ html, body {
   color: var(--ink);
 }
 
-/* Compact semantic tokens / anchors (pb_07 style: crisp colored outline, black text) */
+/* Compact semantic tokens / anchors */
 .token-1 {
   display: inline-block;
   background: var(--tint-1);

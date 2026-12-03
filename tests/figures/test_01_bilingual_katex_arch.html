@@ -24,19 +24,16 @@
   }
   .stream-main {
     background: var(--tint-1);
-    border-color: var(--accent-1);
+    border-color: var(--rule-strong);
   }
   .stream-aux {
-    background: var(--tint-2);
-    border-color: var(--accent-2);
-  }
-  .stream-alert {
-    background: var(--tint-alert);
-    border-color: var(--accent-alert);
+    background: var(--tint-neutral);
+    border-color: var(--rule-strong);
   }
   .card-title {
     font-size: var(--fs-body);
     font-weight: 700;
+    color: var(--ink);
     margin-bottom: 2pt;
   }
   .card-sub {
@@ -59,16 +56,12 @@
   .phase-item {
     padding: 4.5pt 6pt;
     border-radius: var(--radius-node);
-    border: var(--stroke-hair) solid var(--rule);
-    background: var(--tint-neutral);
+    border: var(--stroke-norm) solid var(--rule-strong);
+    background: var(--paper);
   }
   .phase-item.active {
     background: var(--tint-1);
-    border: var(--stroke-norm) solid var(--accent-1);
-  }
-  .phase-item.gate {
-    background: var(--tint-warm);
-    border: var(--stroke-norm) solid var(--accent-warm);
+    border-color: var(--accent-1);
   }
   .out-list {
     display: flex;
@@ -103,62 +96,62 @@
   <!-- Panel a -->
   <div class="panel-header">
     <span class="panel-tag">a</span>
-    <span class="panel-title">对称不变双流物理前端架构（Synthetic Regression Benchmark）</span>
-    <span class="panel-meta">无外挂仿真器 · $\lambda_{\mathrm{inv}} = 0$</span>
+    <span class="panel-title">多尺度双流神经算子架构（Synthetic Regression Benchmark）</span>
+    <span class="panel-meta">Bilingual CJK/EN · $\lambda_{\mathrm{reg}} = 0.1$</span>
   </div>
 
   <div class="arch-grid">
     <!-- Input column -->
     <div class="col-box">
       <div class="stream-card">
-        <div class="card-title">观测输入信号</div>
+        <div class="card-title">观测输入场</div>
         <div class="card-sub">
-          $x(\lambda) \in \mathbb{R}^{1670}$<br>
-          已剔除 $W_1, W_2$ 吸收带
+          $u(x, t) \in \mathbb{R}^{N \times d}$<br>
+          多尺度采样网格
         </div>
       </div>
-      <div class="stream-card stream-alert">
-        <div class="card-title label-alert">拓扑隔离约束</div>
-        <div class="card-sub">阻断原始 $x(\lambda)$ 旁路直通</div>
+      <div class="stream-card stream-aux">
+        <div class="card-title">边界条件约束</div>
+        <div class="card-sub">施加 $\mathcal{B}[u]\big|_{\partial\Omega} = g$</div>
       </div>
     </div>
 
-    <!-- Differentiable physics zone -->
+    <!-- Operator core -->
     <div class="zone-dashed col-box">
-      <div class="card-title label-accent-1">可微物理前端（解析群规范化）</div>
+      <div class="card-title">可微算子前端（频域与空间解耦）</div>
       <div class="stream-card">
         <div class="card-sub">
-          <strong>1. 低秩背景去偏：</strong> $\hat{x}_{\mathrm{bs}} = x - \hat{x}_{\mathrm{bg}} &gt; 0$
+          <strong>1. 谱投影层：</strong> $\hat{z} = \mathcal{F}^{-1}(W_\theta \cdot \mathcal{F}(u))$
         </div>
       </div>
       <div class="stream-card">
         <div class="card-sub">
-          <strong>2. 群不变映射：</strong> $u = 1/\hat{x}_{\mathrm{bs}} \to z_{\mathrm{inv}} = \mathrm{asinh}(\tilde{u}/s)$
+          <strong>2. 局部残差块：</strong> $h = \sigma(\mathrm{Conv}(u) + \hat{z})$
         </div>
       </div>
-      <div class="card-sub">输出解耦三元组：$(z_{\mathrm{inv}},\, d_{\mathrm{reg}},\, o_{\mathrm{struct}})$</div>
+      <div class="card-sub">隐状态表示：$(h_{\mathrm{global}},\, h_{\mathrm{local}})$</div>
     </div>
 
     <!-- Dual stream -->
     <div class="col-box">
       <div class="stream-card stream-main">
-        <div class="card-title label-accent-1">严格不变主干流</div>
-        <div class="card-sub">多尺度 1D 卷积 $\to h_{\mathrm{bio}}$</div>
+        <div class="card-title">全局低频主干流</div>
+        <div class="card-sub">傅里叶模态混合 $\to z_{\mathrm{low}}$</div>
       </div>
       <div class="stream-card stream-aux">
-        <div class="card-title label-accent-2">受控轨道门控流</div>
-        <div class="card-sub">$\gamma_t \cdot m_t(d_{\mathrm{reg}})$ 防止坍缩</div>
+        <div class="card-title">高频门控细化流</div>
+        <div class="card-sub">$\gamma_t \cdot m_t(h_{\mathrm{local}})$ 细节恢复</div>
       </div>
     </div>
 
     <!-- Output head -->
     <div class="col-box">
-      <div class="card-title">多目标输出</div>
+      <div class="card-title">多任务输出</div>
       <div class="out-list">
-        <div class="out-row"><span class="dot" style="background:var(--accent-1)"></span>$C_{\mathrm{ab}}$ 主导吸收</div>
-        <div class="out-row"><span class="dot" style="background:var(--accent-2)"></span>$C_{\mathrm{w}}$ 等效含水</div>
-        <div class="out-row"><span class="dot" style="background:var(--accent-warm)"></span>$C_{\mathrm{m}} = C_{\mathrm{p}} + \mathrm{CBC}$</div>
-        <div class="out-row"><span class="dot" style="background:var(--accent-3)"></span>$\mathrm{LAI}$ 冠层结构</div>
+        <div class="out-row"><span class="dot" style="background:var(--accent-1)"></span>$y_1$ 状态场预测</div>
+        <div class="out-row"><span class="dot" style="background:var(--accent-2)"></span>$y_2$ 梯度通量</div>
+        <div class="out-row"><span class="dot" style="background:var(--accent-warm)"></span>$y_3$ 守恒残差</div>
+        <div class="out-row"><span class="dot" style="background:var(--accent-3)"></span>$y_4$ 不确定度 $\sigma$</div>
       </div>
     </div>
   </div>
@@ -170,22 +163,22 @@
     <div>
       <div class="panel-header">
         <span class="panel-tag">b</span>
-        <span class="panel-title">两阶段证伪与清零编译门</span>
+        <span class="panel-title">三阶段课程训练流程</span>
       </div>
       <div class="flow-strip">
         <div class="phase-item">
           <div class="card-title">Stage 0</div>
-          <div class="card-sub">同切分锚定基线</div>
+          <div class="card-sub">监督预训练</div>
         </div>
         <div class="arrow-cell">&rarr;</div>
-        <div class="phase-item gate">
-          <div class="card-title">Phase 1A</div>
-          <div class="card-sub">软损失 $\lambda &gt; 0$</div>
+        <div class="phase-item">
+          <div class="card-title">Stage 1</div>
+          <div class="card-sub">算子正则 $\lambda &gt; 0$</div>
         </div>
         <div class="arrow-cell">&rarr;</div>
         <div class="phase-item active">
-          <div class="card-title label-accent-1">Phase 1B</div>
-          <div class="card-sub">清零编译 $\lambda = 0$</div>
+          <div class="card-title">Stage 2</div>
+          <div class="card-sub">端到端微调</div>
         </div>
       </div>
     </div>
@@ -193,10 +186,10 @@
     <div>
       <div class="panel-header">
         <span class="panel-tag">c</span>
-        <span class="panel-title">同源李导数不变性目标</span>
+        <span class="panel-title">复合算子正则目标</span>
       </div>
       <div class="eq-box">
-        $$\mathcal{L}_{\mathrm{inv}} = \mathbb{E}\!\left[\|\nabla_x f^\top (M \odot x)\|_2^2 + \beta\|\nabla_x f^\top (M \odot x^2)\|_2^2\right]$$
+        $$\mathcal{L}_{\mathrm{total}} = \mathbb{E}\!\left[\|f_\theta(u) - y\|_2^2 + \lambda_{\mathrm{reg}}\|\mathcal{D}[f_\theta(u)]\|_2^2\right]$$
       </div>
     </div>
   </div>

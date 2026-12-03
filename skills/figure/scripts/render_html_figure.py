@@ -207,7 +207,7 @@ QA_JS_SNIPPET = r"""
     });
 
     // Detect "Web Alert-Card Triple" anti-pattern: colored fill + chromatic border + chromatic text inside
-    // (Does NOT flag clean pb_07-style boxes with whisper washes + neutral grey borders + black text!)
+    // (Flags high-saturation alert-card triples while allowing clean muted grouping boxes)
     function parseRgb(str) {
       const m = /rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(?:,\s*([0-9.]+))?\s*\)/.exec(str || '');
       if (!m) return null;
@@ -581,7 +581,7 @@ def evaluate_qa(
         if len(ac) >= 2:
             warns.append(
                 f"Web alert-card triple (colored fill + colored border + colored title) on {len(ac)} box(es): "
-                f"{', '.join(repr(x) for x in ac[:4])}. Prefer uniform neutral grey hairlines + charcoal titles (--ink)."
+                f"{', '.join(repr(x) for x in ac[:4])}. Prefer muted palettes and clear typographic contrast."
             )
     else:
         warns.append("DOM geometry probe did not return report (check JS syntax in HTML)")
