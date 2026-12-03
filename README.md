@@ -71,21 +71,30 @@ ln -s "$(pwd)/scientific-figure/skills/figure" ~/.agents/skills/figure
 
 ### Option 3: Standalone CLI Scripts
 
+Install Python dependencies first:
+
+```bash
+pip install -r requirements.txt
+```
+
+Then run the rendering, auditing, or exemplar-management scripts directly:
+
 ```bash
 # Render an HTML/SVG + offline KaTeX figure to tightly cropped vector PDF & 600-DPI PNG with strict DOM QA
 python3 skills/figure/scripts/render_html_figure.py \
-  tests/figures/test_01_bilingual_katex_arch.html \
-  --width-mm 183 --theme nature_nmi --strict
+  --html tests/figures/test_01_bilingual_katex_arch.html \
+  --out-stem tests/out/test_01_bilingual_katex_arch \
+  --width-mm 183 --theme nature_nmi --dpi 600 --strict
 
 # Audit rendered PDF/PNG figures for physical dimensions, DPI, fonts & clipping
-python3 skills/figure/scripts/audit_figure.py figures/ --strict
+python3 skills/figure/scripts/audit_figure.py --path figures/ --target-width-mm 183 --strict
 
 # Build & query your own local 4-archetype visual exemplar library
 python3 skills/figure/scripts/manage_exemplars.py index
 python3 skills/figure/scripts/manage_exemplars.py search --figtype architecture --query "dual stream" --top-k 3
 ```
 
-*(Prerequisites for Engine C rendering & PDF auditing: Google Chrome/Chromium for headless PDF export, Poppler `pdftoppm`/`pdfinfo`/`pdffonts`, and Python 3.8+; Pillow/Matplotlib/Playwright optional depending on which script you run.)*
+*(System prerequisites for Engine C rendering & PDF font checks: Google Chrome/Chromium/Edge for headless PDF export, and Poppler `pdffonts`.)*
 
 ---
 

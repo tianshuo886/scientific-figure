@@ -79,16 +79,13 @@ Before writing code or prompts, lock a concise **Spec Card**:
   - Keep prose sparse (**calibration: `0.20–0.45 words/cm²`**, warn above `0.65`) — explanations and hyperparameters belong in the caption or main text;
   - Prefer **direct inline labels** over boxed legends; limit conceptual plates to $\le 3$ cohesive panels.
 
-### Stage 3 — Stylist (Monochrome-Scaffold & Semantic Token Governance)
-- **Functional Boxes Are Welcome — Ban the "Web Alert-Card Triple"**: Clean grouping boxes and whisper-light paper washes (`L ≥ 95%`, e.g., `#F5F6F8`, `#FCF9F2`, `#FDF9E7`) are encouraged. What makes figures look like amateur SaaS cards is stacking **colored fill + thick colored border + matching colored title text** on every module. Keep ~90% of structural borders in **one uniform thin neutral grey hairline (`0.65 pt`)**, keep **all box titles neutral charcoal (`--ink`)**, and reserve colored outlines for tiny semantic tokens (`.token-*`) or critical barriers.
-- **Color as Variable, Not Decoration (P15 & P16)**: Assign muted hues strictly by semantic role and carry them identically across curves and annotations.
+### Stage 3 — Stylist (Editorial Hierarchy & Palette Restraint)
+- **Anchor Visual Grammar to the Exemplars & Target Venue**: Derive box structure, border weight, fill contrast, and whitespace rhythm from the retrieved exemplars and target venue—never force one rigid border thickness or template across unrelated figures.
+- **Ban High-Saturation Candy / SaaS Web-UI Styling**: Avoid stacked neon/Tailwind fills + loud borders + matching colored title text ("Web Alert-Card Triple"), heavy drop shadows, and pill badges. Keep typography high-contrast and legible, and let grouping/alignment—not rainbow colors—carry structural hierarchy.
+- **Color as Variable, Not Decoration (P15 & P16)**: Assign muted, colorblind-safe hues strictly by semantic role and carry them identically across curves, blocks, and annotations.
 - **Dimensional Discipline (P25 & P30)**: Reserve 3D/shaded art exclusively for a physical hero whose geometry matters; keep logic, math, and data flat.
-- **Cross-Panel Weight Consistency**: Share one stroke hierarchy (`0.65 / 0.85 / 1.3 pt`), one corner-radius grammar, and one visual density across all panels.
-- **Engine C Semantic Token Cheat Sheet** *(do **NOT** read the full `figure_style_tokens.css` unless editing themes — `render_html_figure.py --theme <venue>` injects it automatically)*:
-  - Themes (`--theme`): `nature_nmi` | `science_adv` | `ieee_rse` | `neurips_ml`
-  - Colors: `--paper`, `--ink`, `--ink-secondary`, `--ink-muted`, `--rule`, `--rule-strong`, `--accent-1..3`, `--accent-alert`, `--accent-warm`, whisper washes `--tint-neutral` / `--tint-cream` / `--tint-warm` / `--tint-1..3` / `--tint-alert`
-  - Sizes & strokes: `--fs-panel` (`9.5pt`), `--fs-title` (`8.4pt`), `--fs-body` (`7.4pt`), `--fs-small` (`6.7pt`), `--stroke-hair` (`0.65pt`), `--stroke-norm` (`0.85pt`), `--stroke-bold` (`1.3pt`)
-  - Ready classes: `.fig-canvas`, `.panel-header` (`.panel-tag`, `.panel-title`, `.panel-meta`), `.hairline`, `.grid-2`, `.grid-3`, `.fig-svg`, `.zone` / `.zone-neutral` / `.zone-dashed`, `.node` / `.node-neutral` / `.node-cream` / `.node-accent-1..2` (neutral grey hairline + charcoal text), compact anchors `.token-1` / `.token-2` / `.token-warm` / `.token-alert`, `.eq-box`
+- **Cross-Panel Weight Consistency**: Share one coherent stroke hierarchy, corner-radius grammar, and visual density across all panels of the same figure.
+- **Optional Starter Themes (Engine C)**: `render_html_figure.py --theme <venue>` can optionally inject starter CSS variables from [figure_style_tokens.css](./templates/figure_style_tokens.css) (`nature_nmi` | `science_adv` | `ieee_rse` | `neurips_ml`), which you may freely override per figure to match the target visual style.
 
 ### Stage 4 — Visualizer & Deterministic Pre-Critic Gate
 1. **Preview-First (and Parallel Divergence in Flagship Mode)**: Never overwrite finalized `figures/` before visual approval. In Flagship Mode, produce **2 genuinely divergent candidates** (e.g., differing macro-layout, venue theme, or Pure C vs. Hybrid A+B+C) in a preview folder.
@@ -115,7 +112,7 @@ Start each of the 4 dimensions at 10.0 and apply explicit deductions against the
 1. Faithfulness: -1.5 per factual/arrow/formula/count mismatch or fabricated/distorted curve; -0.8 per missing spec item.
 2. Conciseness: -0.8 if caption prose leaks onto figure (>0.65 words/cm^2) or redundant boxed legends appear; -0.5 for sentence-style slide headings or large dead whitespace holes.
 3. Readability: -1.5 per text overlap, clipped element, or tiny label (<6pt at <W> mm width); -0.8 per raw ASCII math (R_bg), broken math kerning, or low-contrast label over busy art.
-4. Publication Aesthetics (anchored strictly to the exemplar(s)): -1.2 for "Web Alert-Card Triple" (colored fill + thick colored border + colored title text repeated across boxes — clean boxes with whisper washes, uniform thin neutral grey borders, and charcoal text are fine!); -1.0 for crude programmer-art geometric primitive depicting a complex physical object; -0.8 for inconsistent visual weight/borders across panels; -0.5 for unaligned grid rhythm.
+4. Publication Aesthetics (anchored strictly to the exemplar(s)): -1.2 for high-saturation candy/SaaS web-UI styling ("Web Alert-Card Triple": loud colored fill + colored border + colored title text repeated across boxes); -1.0 for crude programmer-art geometric primitive depicting a complex physical object; -0.8 for inconsistent visual weight/borders across panels; -0.5 for unaligned grid rhythm.
 
 Return ONLY:
 - Score table (Faithfulness / Conciseness / Readability / Aesthetics + Mean + Min + PASS/FAIL)
