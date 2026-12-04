@@ -34,7 +34,7 @@ def build_engine_a_svg() -> Path:
     y_hard = 0.14 + 0.30 * np.exp(-(x - 0.3) / 0.85)
     y_gated = 0.145 + 0.065 * np.exp(-x / 1.6)
 
-    fig, ax = plt.subplots(figsize=figsize_mm(82, 46))
+    fig, ax = plt.subplots(figsize=figsize_mm(82, 46), constrained_layout=True)
     ax.axvspan(0.5, 1.5, color=pal["alert"], alpha=0.08, lw=0)
     ax.axvline(1.5, color=pal["alert"], ls=":", lw=0.9)
     ax.plot(x, y_base, color=pal["muted"], ls="--", lw=1.2)

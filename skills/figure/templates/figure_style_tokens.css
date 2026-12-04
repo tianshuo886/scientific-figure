@@ -25,6 +25,7 @@
   --accent-3: #6C5278;        /* Tertiary branch: muted plum */
   --accent-alert: #B84A27;    /* Error / block / highlight: terracotta */
   --accent-warm: #B57626;     /* Warm ochre anchor */
+  --baseline: #9AA5B1;        /* Receding neutral gray for reference baselines */
 
   /* Feather-light paper washes (L >= 95%, calm under neutral grey hairlines) */
   --tint-neutral: #F5F6F8;
@@ -66,6 +67,7 @@
   --accent-3: #6E5A73;
   --accent-alert: #B94A2C;
   --accent-warm: #9E6B24;
+  --baseline: #9CA3AF;
 
   --tint-neutral: #F5F5F4;
   --tint-cream: #FAF8F3;
@@ -82,28 +84,29 @@
   --stroke-bold: 1.35pt;
 }
 
-/* IEEE TGRS / Remote Sensing of Environment (RSE) — Okabe-Ito Calibrated Technical */
+/* IEEE TGRS / Remote Sensing of Environment (RSE) — Muted Editorial Prussian-Terracotta */
 [data-venue="ieee_rse"] {
   --paper: #FFFFFF;
-  --ink: #1B2430;
-  --ink-secondary: #3A4654;
-  --ink-muted: #5A6776;
-  --rule: #CBD4DF;
-  --rule-strong: #647080;
+  --ink: #1E293B;
+  --ink-secondary: #3B4758;
+  --ink-muted: #526071;
+  --rule: #CBD5E1;
+  --rule-strong: #64748B;
 
-  --accent-1: #00669E;
-  --accent-2: #008260;
-  --accent-3: #8F557C;
-  --accent-alert: #C44E00;
-  --accent-warm: #B8860B;
+  --accent-1: #1F5A7A;        /* Protagonist: deep Prussian blue */
+  --accent-2: #2B7A6D;        /* Secondary stream: sage-teal */
+  --accent-3: #8F7CA0;        /* Tertiary branch: dusty lavender */
+  --accent-alert: #C86446;    /* Error / mismatch / contrast: warm terracotta */
+  --accent-warm: #CE9C4A;     /* Muted amber-sand */
+  --baseline: #9BA5B1;        /* Receding cool slate gray for baselines */
 
   --tint-neutral: #F5F7FA;
   --tint-cream: #FCF9F2;
-  --tint-1: #F1F7FB;
-  --tint-2: #F0F8F5;
-  --tint-3: #F8F3F6;
-  --tint-alert: #FDF4EE;
-  --tint-warm: #FDF9EB;
+  --tint-1: #F2F7FA;
+  --tint-2: #F1F8F6;
+  --tint-3: #F7F5FA;
+  --tint-alert: #FCF5F2;
+  --tint-warm: #FDF9EC;
 
   --radius-node: 3px;
   --radius-zone: 4.5px;
@@ -126,6 +129,7 @@
   --accent-3: #7A5C94;
   --accent-alert: #C45335;
   --accent-warm: #C48228;
+  --baseline: #9BA5B4;
 
   --tint-neutral: #F4F5F7;
   --tint-cream: #FCF8F0;

@@ -30,47 +30,53 @@ COLUMN_WIDTH_MM: Dict[str, float] = {
     "double": 183.0,     # Nature / Science / RSE / IEEE full double column
 }
 
-# Muted, print-safe, colorblind-aware venue palettes (aligned 1:1 with figure_style_tokens.css)
+# Muted, print-safe, colorblind-aware venue palettes (aligned 1:1 with figure_style_tokens.css).
+# Each palette includes a calm `baseline` gray so reference baselines recede behind 2-4 chromatic roles.
 PALETTES: Dict[str, Dict[str, object]] = {
     "nature_nmi": {
         "ink": "#1A202C",
         "muted": "#5F6C7B",
+        "baseline": "#9AA5B1",
         "grid": "#E2E8F0",
         "accent": "#1D5B79",
         "alert": "#B84A27",
-        "cycle": ["#1D5B79", "#B84A27", "#2A7B6F", "#6C5278", "#B8792A", "#5F6C7B"],
+        "cycle": ["#1D5B79", "#B84A27", "#2A7B6F", "#6C5278", "#B8792A", "#9AA5B1"],
     },
     "science_adv": {
         "ink": "#18181B",
         "muted": "#63636B",
+        "baseline": "#9CA3AF",
         "grid": "#E4E4E7",
         "accent": "#1E4E79",
         "alert": "#B94A2C",
-        "cycle": ["#1E4E79", "#B94A2C", "#4A6B6E", "#6E5A73", "#9E6B24", "#63636B"],
+        "cycle": ["#1E4E79", "#B94A2C", "#4A6B6E", "#6E5A73", "#9E6B24", "#9CA3AF"],
     },
     "ieee_rse": {
-        "ink": "#1B2430",
-        "muted": "#5A6776",
-        "grid": "#DDE4EC",
-        "accent": "#00669E",
-        "alert": "#C44E00",
-        "cycle": ["#00669E", "#C44E00", "#008260", "#8F557C", "#B8860B", "#4C566A"],
+        "ink": "#1E293B",
+        "muted": "#526071",
+        "baseline": "#9BA5B1",
+        "grid": "#E5EAEF",
+        "accent": "#1F5A7A",
+        "alert": "#C86446",
+        "cycle": ["#1F5A7A", "#C86446", "#2B7A6D", "#8F7CA0", "#CE9C4A", "#9BA5B1"],
     },
     "neurips_ml": {
         "ink": "#1E2430",
         "muted": "#5E6A7D",
+        "baseline": "#9BA5B4",
         "grid": "#E5E9F0",
         "accent": "#36669C",
         "alert": "#C45335",
-        "cycle": ["#36669C", "#C45335", "#3A7D74", "#7A5C94", "#C48228", "#5E6A7D"],
+        "cycle": ["#36669C", "#C45335", "#3A7D74", "#7A5C94", "#C48228", "#9BA5B4"],
     },
     "okabe_ito": {
         "ink": "#1A202C",
         "muted": "#5F6C7B",
+        "baseline": "#9AA5B1",
         "grid": "#E2E8F0",
         "accent": "#0072B2",
         "alert": "#D55E00",
-        "cycle": ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#4C566A"],
+        "cycle": ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#9AA5B1"],
     },
 }
 
@@ -147,12 +153,13 @@ def apply_style(venue: str = "nature_nmi", cjk: bool = False, boxed: bool = Fals
         "legend.handlelength": 1.6,
         "legend.borderaxespad": 0.4,
 
-        # Export hygiene
+        # Export hygiene: keep "standard" so exact figsize_mm(89/183, H) is preserved
+        # (setting "tight" globally causes bbox_inches=None to silently shrink canvas width!)
         "figure.facecolor": "#FFFFFF",
         "axes.facecolor": "#FFFFFF",
         "savefig.facecolor": "#FFFFFF",
         "savefig.dpi": 600,
-        "savefig.bbox": "tight",
+        "savefig.bbox": "standard",
         "savefig.pad_inches": 0.03,
     })
     return pal
@@ -185,16 +192,26 @@ def save_publication_figure(
     out_stem: str,
     dpi: int = 600,
     transparent_svg: bool = False,
+    exact_canvas: bool = True,
 ) -> Dict[str, Path]:
-    """Export vector PDF + 600 DPI PNG (+ optional transparent SVG for Hybrid Engine C embedding)."""
+    """Export vector PDF + 600 DPI PNG (+ optional transparent SVG for Hybrid Engine C embedding).
+
+    When `exact_canvas=True` (default), saves with `bbox_inches=None` and `savefig.bbox='standard'`
+    so the exported PDF/PNG strictly preserves `figsize_mm(W, H)` (pair with `constrained_layout=True`
+    or explicit `fig.subplots_adjust(...)` to avoid clipped labels). Set `exact_canvas=False` to
+    opt into tight-cropping; `transparent_svg=True` always tight-crops for clean Engine C embedding.
+    """
     stem = Path(out_stem)
     stem.parent.mkdir(parents=True, exist_ok=True)
     paths: Dict[str, Path] = {}
 
     pdf_path = stem.with_suffix(".pdf")
     png_path = stem.with_suffix(".png")
-    fig.savefig(pdf_path, format="pdf", bbox_inches="tight", pad_inches=0.03)
-    fig.savefig(png_path, format="png", dpi=dpi, bbox_inches="tight", pad_inches=0.03)
+    bbox = None if exact_canvas else "tight"
+    pad = 0.0 if exact_canvas else 0.03
+    with mpl.rc_context({"savefig.bbox": "standard" if exact_canvas else "tight"}):
+        fig.savefig(pdf_path, format="pdf", bbox_inches=bbox, pad_inches=pad)
+        fig.savefig(png_path, format="png", dpi=dpi, bbox_inches=bbox, pad_inches=pad)
     paths["pdf"] = pdf_path
     paths["png"] = png_path
 
@@ -204,3 +221,73 @@ def save_publication_figure(
         paths["svg"] = svg_path
 
     return paths
+
+
+def preview_palettes(
+    out_path: str,
+    venues: Optional[List[str]] = None,
+    custom_palettes: Optional[Dict[str, List[str]]] = None,
+    dpi: int = 220,
+) -> Path:
+    """Render a side-by-side visual swatch (bars + curves) so authors pick palettes by eye, not hex codes."""
+    import numpy as np
+
+    apply_style(venue="nature_nmi")
+    entries: List[Tuple[str, List[str]]] = []
+    for v in (venues or ["ieee_rse", "nature_nmi", "science_adv", "neurips_ml", "okabe_ito"]):
+        cols = list(PALETTES[v]["cycle"][:5]) + [str(PALETTES[v]["baseline"])]
+        entries.append((v, cols))
+    if custom_palettes:
+        for name, cols in custom_palettes.items():
+            entries.append((name, list(cols)))
+
+    n_rows = len(entries)
+    fig, axes = plt.subplots(
+        n_rows,
+        2,
+        figsize=figsize_mm(170.0, 26.0 * n_rows + 8.0),
+        constrained_layout=True,
+    )
+    if n_rows == 1:
+        axes = np.array([axes])
+
+    x_curve = np.linspace(0.0, 1.0, 50)
+    role_labels = ["Protagonist", "Contrast", "Secondary", "Tertiary", "Warm", "Baseline"]
+    bar_vals = [0.88, 0.72, 0.81, 0.65, 0.76, 0.54]
+
+    for r, (name, cols) in enumerate(entries):
+        ax_bar, ax_line = axes[r, 0], axes[r, 1]
+        k = min(len(cols), len(role_labels))
+        xs = np.arange(k)
+        ax_bar.bar(xs, bar_vals[:k], width=0.66, color=cols[:k], edgecolor="none", zorder=3)
+        ax_bar.set_xticks(xs)
+        ax_bar.set_xticklabels(role_labels[:k], fontsize=6.0)
+        ax_bar.set_ylim(0.0, 1.05)
+        ax_bar.set_yticks([])
+        ax_bar.set_ylabel(name, fontsize=7.0, fontweight="bold", rotation=0, ha="right", va="center", labelpad=8)
+        ax_bar.grid(False)
+
+        for idx in range(k):
+            is_base = idx == k - 1
+            y = 0.22 + 0.11 * (k - 1 - idx) + 0.16 * np.sin(np.pi * x_curve + 0.35 * idx)
+            ax_line.plot(
+                x_curve,
+                y,
+                color=cols[idx],
+                lw=1.7 if idx == 0 else (1.05 if is_base else 1.25),
+                ls="--" if is_base else "-",
+                zorder=6 if idx == 0 else (2 if is_base else 4),
+            )
+        ax_line.set_xticks([])
+        ax_line.set_yticks([])
+        ax_line.set_ylim(0.0, 1.08)
+        ax_line.grid(True, axis="y", linestyle="--", linewidth=0.4, alpha=0.6)
+
+    axes[0, 0].set_title("Grouped Bars (No Heavy Black Edges)", fontsize=7.5, fontweight="bold")
+    axes[0, 1].set_title("Multi-Curve Hierarchy (Baseline Receded)", fontsize=7.5, fontweight="bold")
+
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, format="png", dpi=dpi, bbox_inches="tight", pad_inches=0.04)
+    plt.close(fig)
+    return out
